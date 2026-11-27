@@ -356,8 +356,7 @@ with t_pre:
                     st.session_state["sa_df"] = pd.DataFrame(rows)
                 else:
                     st.session_state["sa_df"] = None
-                    st.warning("SpamAssassin not found. Linux: `sudo apt install spamassassin`. "
-                               "Skipping content scoring (lower score is better; 5+ is usually spam).")
+                    st.caption("Content spam scoring skipped (SpamAssassin is optional).")
     if "dns_df" in st.session_state:
         st.subheader("Domains")
         st.dataframe(st.session_state["dns_df"], use_container_width=True)
